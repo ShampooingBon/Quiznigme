@@ -8,24 +8,67 @@
 
   <title>Quiznigme — Jeu éducatif gratuit de quiz, maths, français et énigmes</title>
   <meta name="description" content="Quiznigme est un jeu éducatif gratuit en français pour apprendre et s'amuser : quiz de mathématiques, français, énigmes et tout mélangé. Choisis ta difficulté (facile, moyen, difficile) et gagne jusqu'à 3 étoiles par niveau !" />
+  <meta name="keywords" content="quiz éducatif, jeu éducatif gratuit, maths enfant, français quiz, énigmes difficiles, quiznigme, révision scolaire" />
+  <meta name="author" content="Baptiste" />
   <link rel="canonical" href="https://quiznigme.vercel.app/" />
 
-  <link rel="icon" type="image/jpeg" href="/logo.jpg" />
-  <link rel="apple-touch-icon" href="/logo.jpg" />
+  <!-- Icônes : le script applique le logo de la saison en cours -->
+  <link id="dynamic-favicon" rel="icon" type="image/jpeg" href="/logo.jpg" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="/logo.jpg" />
 
+  <!-- Aperçu de partage : image par défaut pour les robots qui ne lancent pas JavaScript -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Quiznigme" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:title" content="Quiznigme — Le jeu de quiz éducatif gratuit" />
   <meta property="og:description" content="Mathématiques, français, énigmes et tout mélangé : choisis ta difficulté, relève les défis et gagne jusqu'à 3 étoiles par niveau dans Quiznigme !" />
   <meta property="og:url" content="https://quiznigme.vercel.app/" />
-  <meta property="og:image" content="https://quiznigme.vercel.app/logo.jpg" />
+  <meta id="dynamic-og-image" property="og:image" content="https://quiznigme.vercel.app/logo.jpg" />
   <meta property="og:image:alt" content="Logo de Quiznigme" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Quiznigme — Le jeu de quiz éducatif gratuit" />
   <meta name="twitter:description" content="Mathématiques, français, énigmes et tout mélangé : relève les défis et gagne des étoiles !" />
-  <meta name="twitter:image" content="https://quiznigme.vercel.app/logo.jpg" />
+  <meta id="dynamic-twitter-image" name="twitter:image" content="https://quiznigme.vercel.app/logo.jpg" />
+
+  <!-- Même calendrier que src/seasons.ts : Halloween du 1er octobre au 2 novembre, Noël en décembre. -->
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get('theme');
+      const now = new Date();
+      const month = now.getMonth();
+      const day = now.getDate();
+
+      let season = 'default';
+      if (forced === 'default' || forced === 'halloween' || forced === 'noel') {
+        season = forced;
+      } else if (month === 9 || (month === 10 && day <= 2)) {
+        season = 'halloween';
+      } else if (month === 11) {
+        season = 'noel';
+      }
+
+      const logos = {
+        default: 'logo.jpg',
+        halloween: 'logo-halloween.jpg',
+        noel: 'logo-noel.jpg'
+      };
+      const selectedLogo = logos[season] || logos.default;
+      const logoPath = '/' + selectedLogo;
+      const logoUrl = window.location.origin + logoPath;
+
+      const favicon = document.getElementById('dynamic-favicon');
+      const appleIcon = document.getElementById('dynamic-apple-icon');
+      const ogImage = document.getElementById('dynamic-og-image');
+      const twitterImage = document.getElementById('dynamic-twitter-image');
+
+      if (favicon) favicon.setAttribute('href', logoPath);
+      if (appleIcon) appleIcon.setAttribute('href', logoPath);
+      if (ogImage) ogImage.setAttribute('content', logoUrl);
+      if (twitterImage) twitterImage.setAttribute('content', logoUrl);
+    })();
+  </script>
 
   <script type="application/ld+json">
   {
